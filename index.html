@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>happy birthday Jake </title>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-pink: #ff007f;
+            --neon-gold: #ffea00;
+            --bg-dark: #08080c;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(255, 255, 255, 0.08);
+        }
+
+        /* --- Global Setup --- */
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+        }
+
+        /* --- Phone View Locked Structure --- */
+        .phone-wrapper {
+            width: 100%;
+            max-width: 420px; /* Standard premium phone size */
+            height: 100%;
+            max-height: 900px;
+            background: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(0, 242, 255, 0.05) 0%, transparent 30%),
+                radial-gradient(circle at 90% 90%, rgba(255, 0, 127, 0.05) 0%, transparent 30%),
+                linear-gradient(180deg, #111 0%, #08080c 100%);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            
+            /* Physical Phone Frame Look */
+            border: 12px solid #1a1a1a;
+            border-radius: 40px;
+            box-shadow: 0 0 80px rgba(0,0,0,0.8), inset 0 0 10px rgba(255,255,255,0.05);
+            overflow: hidden; /* Important for border-radius */
+        }
+
+        /* Subtle Notch */
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background: #1a1a1a;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 100;
+        }
+
+        /* --- HEADER (Stats) --- */
+        header {
+            padding: 35px 20px 15px 20px; /* Extra top padding for notch */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-glass);
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+
+        .status-block { text-align: left; }
+        .label-micro { font-family: 'Press Start 2P'; font-size: 0.5rem; color: #666; margin-bottom: 5px; text-transform: uppercase; }
+        
+        .xp-bar { width: 120px; height: 6px; background: #1a1a1a; border-radius: 3px; overflow: hidden; border: 1px solid #333; }
+        #xp-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--neon-blue), #ffffff); box-shadow: 0 0 10px var(--neon-blue); transition: width 0.5s ease-out; }
+
+        .level-badge { font-family: 'Bungee', sans-serif; font-size: 1.2rem; color: var(--neon-gold); text-shadow: 0 0 10px var(--neon-gold); }
+
+        /* --- MAIN DISPLAY --- */
+        main {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .display-frame {
+            width: 100%;
+            height: 80%;
+            background: var(--glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.02);
+            backdrop-filter: blur(2px);
+        }
+
+        /* Content Items (Hidden by default) */
+        .content-item {
+            max-width: 90%;
+            max-height: 90%;
+            display: none;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            
+            /* Entry Animation */
+            animation: premiumPop 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes premiumPop {
+            0% { transform: scale(0.8); opacity: 0; filter: blur(5px); }
+            100% { transform: scale(1); opacity: 1; filter: blur(0px); }
+        }
+
+        /* --- BALLOON SYSTEM --- */
+        #balloon-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            z-index: 5;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 70px;
+            height: 90px;
+            background: var(--neon-pink);
+            border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+            cursor: pointer;
+            box-shadow: inset -8px -10px 20px rgba(0,0,0,0.3), 0 0 20px var(--neon-pink);
+            animation: floatPremium 5s ease-in-out infinite;
+            transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+        }
+
+        @keyframes floatPremium {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-25px) rotate(2deg); }
+        }
+
+        /* Balloon Strings */
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            width: 1px;
+            height: 30px;
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* --- FINAL CONFETTI SURPRISE --- */
+        #final-surprise {
+            position: absolute;
+            display: none;
+            text-align: center;
+            z-index: 15;
+            animation: finalReveal 0.5s ease-out forwards;
+        }
+
+        @keyframes finalReveal {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .bday-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            margin: 0;
+            text-shadow: 0 0 15px #fff;
+        }
+
+        .age-badge {
+            display: inline-block;
+            background: var(--neon-gold);
+            color: #000;
+            font-family: 'Bungee', sans-serif;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            box-shadow: 0 0 20px var(--neon-gold);
+        }
+
+        /* Neon Confetti Particles */
+        .confetti {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        /* --- FOOTER BUTTONS --- */
+        footer {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: rgba(0,0,0,0.5);
+            border-top: 1px solid var(--border-glass);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #aaa;
+            padding: 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            border-radius: 12px;
+            transition: 0.2s;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .btn:active { background: rgba(255,255,255,0.1); transform: scale(0.97); color: #fff; }
+
+        .btn-mission {
+            grid-column: span 2;
+            background: linear-gradient(135deg, var(--neon-pink) 0%, #ff5e00 100%);
+            border: none;
+            color: white;
+            font-family: 'Bungee', sans-serif;
+            font-size: 0.8rem;
+            box-shadow: 0 5px 20px rgba(255, 0, 127, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .btn-mission:active { box-shadow: 0 2px 10px rgba(255, 0, 127, 0.2); }
+
+        .btn-gold { border-color: var(--neon-gold); color: var(--neon-gold); }
+        .btn-gold:active { background: var(--neon-gold); color: #000; }
+
+        #console-status {
+            font-family: 'Press Start 2P';
+            font-size: 0.5rem;
+            color: var(--neon-blue);
+            margin-top: 15px;
+            text-shadow: 0 0 5px var(--neon-blue);
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-wrapper">
+        <div class="phone-notch"></div>
+        
+        <header>
+            <div class="status-block">
+                <div class="label-micro">SYSTEM_XP</div>
+                <div class="xp-bar"><div id="xp-fill"></div></div>
+            </div>
+            <div style="text-align:right;">
+                <div class="label-micro">STATUS</div>
+                <div class="level-badge">LVL 21</div>
+            </div>
+        </header>
+
+        <main>
+            <div class="display-frame">
+                <div id="wait-msg" style="font-family:'Press Start 2P'; font-size:0.5rem; color:#444; text-align:center;">[ SELECT OBJECTIVE ]</div>
+                
+                <img id="object1" class="content-item" src="jake.jpeg" alt="Jake_Asset">
+                <img id="object2" class="content-item" src="jake.gif" alt="Dance_Asset">
+                
+                <div id="msg-card" class="content-item" style="background:rgba(255,255,255,0.95); color:#111; padding:25px; text-align:center; border-radius:15px; font-family:sans-serif;">
+                    <h2 style="margin:0; font-family:'Bungee'; color:var(--neon-pink); font-size:1.5rem;">LEGEND UNLOCKED</h2>
+                    <p style="font-size:0.9rem; font-weight:bold; margin:10px 0;">Welcome to your prime year, Jake!</p>
+                    <p style="font-size:0.8rem; opacity:0.8; margin:0;">Have an absolute blast on your 21st birthday!</p>
+                </div>
+
+                <div id="balloon-container">
+                    <div class="balloon" style="top:25%; left:15%; animation-delay: 0.2s;" onclick="popBalloon(this)"></div>
+                    <div class="balloon" style="top:55%; left:60%; background:var(--neon-blue); box-shadow:0 0 20px var(--neon-blue); animation-delay: 0s;" onclick="popBalloon(this)"></div>
+                    <div class="balloon" style="top:15%; left:65%; background:var(--neon-gold); box-shadow:0 0 20px var(--neon-gold); animation-delay: 0.8s;" onclick="popBalloon(this)"></div>
+                </div>
+
+                <div id="confetti-zone" style="position:absolute; width:100%; height:100%;"></div>
+
+                <div id="final-surprise">
+                    <h1 class="bday-title">HAPPY<br>BIRTHDAY</h1>
+                    <span class="age-badge">JAKE @ 21</span>
+                </div>
+            </div>
+            
+            <div id="console-status">> AWAITING MISSION...</div>
+        </main>
+
+        <footer>
+            <button class="btn btn-gold" onclick="loadContent('object1', 'ASSET:JAKE_IMG')">🖼️ PHOTO</button>
+            <button class="btn btn-gold" onclick="loadContent('object2', 'ASSET:JAKE_GIF')">🥳 ENTER</button>
+            <button class="btn btn-mission" onclick="initBalloonQuest()">🎈 START QUEST: THE POPPING</button>
+            <button class="btn" style="grid-column: span 2;" onclick="loadContent('msg-card', 'SYS_MSG:READ')">✉️ VIEW MESSAGE</button>
+            
+            <audio id="bgm" loop src="music.mp3"></audio>
+            <button class="btn" style="grid-column: span 2; font-size: 0.6rem; opacity: 0.5; margin-top: 5px; border-radius: 50px;" onclick="toggleAudio()">🎵 AUDIO: ON/OFF</button>
+        </footer>
+    </div>
+
+    <script>
+        let currentXP = 0;
+        let poppedBalloons = 0;
+
+        function loadContent(id, status) {
+            // Reset Display
+            document.querySelectorAll('.content-item').forEach(el => el.style.display = 'none');
+            document.getElementById('balloon-container').style.display = 'none';
+            document.getElementById('final-surprise').style.display = 'none';
+            document.getElementById('wait-msg').style.display = 'none';
+            clearConfetti();
+
+            // Show target
+            document.getElementById(id).style.display = 'block';
+            updateConsole(status);
+            gainXP(20);
+        }
+
+        function initBalloonQuest() {
+            // Hide others
+            document.querySelectorAll('.content-item').forEach(el => el.style.display = 'none');
+            document.getElementById('wait-msg').style.display = 'none';
+            document.getElementById('final-surprise').style.display = 'none';
+            clearConfetti();
+            
+            // Setup Balloons
+            document.getElementById('balloon-container').style.display = 'block';
+            updateConsole("QUEST: POP ALL TARGETS!");
+            
+            // Reset state
+            poppedBalloons = 0;
+            document.querySelectorAll('.balloon').forEach(b => {
+                b.style.display = 'block';
+                b.style.transform = 'scale(1)';
+                b.style.opacity = '1';
+            });
+        }
+
+        function popBalloon(element) {
+            // Pop effect
+            element.style.transform = 'scale(2) rotate(10deg)';
+            element.style.opacity = '0';
+            setTimeout(() => { element.style.display = 'none'; }, 250);
+            
+            poppedBalloons++;
+            gainXP(15);
+
+            // Final Trigger
+            if (poppedBalloons >= 3) {
+                setTimeout(() => {
+                    document.getElementById('balloon-container').style.display = 'none';
+                    document.getElementById('final-surprise').style.display = 'block';
+                    updateConsole("CRITICAL SUCCESS! CELEBRATE!");
+                    launchConfetti();
+                }, 500);
+            }
+        }
+
+        function launchConfetti() {
+            const colors = ['#00f2ff', '#ff007f', '#ffea00', '#ffffff'];
+            const zone = document.getElementById('confetti-zone');
+            
+            for(let i=0; i<50; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.left = '50%';
+                conf.style.top = '50%';
+                zone.appendChild(conf);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 5 + Math.random() * 10;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                // Simple particle animation logic
+                let posX = 50; // percentage
+                let posY = 50; // percentage
+                let opacity = 1;
+                
+                let anim = setInterval(() => {
+                    posX += vx * 0.1;
+                    posY += vy * 0.1;
+                    vy += 0.5; // gravity
+                    opacity -= 0.02;
+                    
+                    conf.style.left = posX + "%";
+                    conf.style.top = posY + "%";
+                    conf.style.opacity = opacity;
+                    
+                    if(opacity <= 0) {
+                        clearInterval(anim);
+                        conf.remove();
+                    }
+                }, 20);
+            }
+        }
+
+        function clearConfetti() {
+            document.getElementById('confetti-zone').innerHTML = '';
+        }
+
+        function gainXP(amount) {
+            if (currentXP < 100) {
+                currentXP += amount;
+                if (currentXP > 100) currentXP = 100;
+                document.getElementById('xp-fill').style.width = currentXP + "%";
+            }
+        }
+
+        function updateConsole(text) {
+            document.getElementById('console-status').innerText = `> ${text}`;
+        }
+
+        function toggleAudio() {
+            const m = document.getElementById('bgm');
+            m.paused ? m.play() : m.pause();
+        }
+    </script>
+</body>
+</html>
